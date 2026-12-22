@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>빵빵대리·탁송 운행일지</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2333">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="빵빵대리">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#0a0e17;overflow:hidden}
+  #wrap{position:fixed;inset:0;padding-top:env(safe-area-inset-top);background:#1b2333}
+  iframe{display:block;width:100%;height:100%;border:0;background:#f3f5f9}
+  #fail{display:none;position:fixed;inset:0;color:#e8ecf5;font:16px/1.5 sans-serif;text-align:center;padding:40vh 24px 0}
+  #fail a{color:#7ea0ff}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <iframe id="app" title="빵빵대리·탁송 운행일지" allow="clipboard-write; fullscreen"></iframe>
+</div>
+<div id="fail">앱을 불러오지 못했어요.<br><a id="direct" href="#">여기를 눌러 직접 열기</a></div>
+<script>
+  // 앱 주소 (구글 Apps Script 배포 주소)
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbx3hZZFHEF4rGd7OduQWU1ZcAsHp9fNFqtzG6T7xNPhfOWFiNRQYLpIkH23k-QV3nV5/exec';
+  document.getElementById('app').src = APP_URL;
+  document.getElementById('direct').href = APP_URL;
+  if (!navigator.onLine) { document.getElementById('fail').style.display = 'block'; }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
