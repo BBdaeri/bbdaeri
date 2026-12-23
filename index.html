@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="골든대리">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,6 +18,9 @@
   html,body{margin:0;height:100%;background:#0a0e17;overflow:hidden}
   #wrap{position:fixed;inset:0;padding-top:env(safe-area-inset-top);background:#1b2333}
   iframe{display:block;width:100%;height:100%;border:0;background:#f3f5f9}
+  #splash{position:fixed;inset:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .25s ease-out}
+  #splash.off{opacity:0;pointer-events:none}
+  #splash img{width:min(52vw,220px);height:auto}
   #fail{display:none;position:fixed;inset:0;color:#e8ecf5;font:16px/1.5 sans-serif;text-align:center;padding:40vh 24px 0}
   #fail a{color:#7ea0ff}
 </style>
@@ -24,12 +29,17 @@
 <div id="wrap">
   <iframe id="app" title="골든대리운전 운행일지" allow="clipboard-write; fullscreen"></iframe>
 </div>
+<div id="splash"><img src="icon-192.png" alt="골든대리운전"></div>
 <div id="fail">앱을 불러오지 못했어요.<br><a id="direct" href="#">여기를 눌러 직접 열기</a></div>
 <script>
   // 앱 주소 (구글 Apps Script 배포 주소)
   var APP_URL = 'https://script.google.com/macros/s/AKfycbx3hZZFHEF4rGd7OduQWU1ZcAsHp9fNFqtzG6T7xNPhfOWFiNRQYLpIkH23k-QV3nV5/exec';
   document.getElementById('app').src = APP_URL;
   document.getElementById('direct').href = APP_URL;
+  // 앱 화면이 뜨면(앱이 알려 줌) 로고 화면을 걷어냅니다. 혹시 신호가 안 오면 12초 뒤에 걷어냅니다.
+  function hideSplash() { var e = document.getElementById('splash'); if (e) e.classList.add('off'); }
+  window.addEventListener('message', function (ev) { if (ev.data === 'ddlog-ready') hideSplash(); });
+  setTimeout(hideSplash, 12000);
   if (!navigator.onLine) { document.getElementById('fail').style.display = 'block'; }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
